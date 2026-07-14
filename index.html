@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archive × TaylorMade — Resale Partnership</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;500;600;700;800&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* TaylorMade palette: white-dominant, black text, light gray sections */
+    --white:       #ffffff;
+    --bg:          #ffffff;
+    --bg-2:        #f5f5f5;
+    --bg-3:        #efefef;
+    --card:        #ffffff;
+    --card-2:      #f9f9f9;
+    --ink:         #0f0f0f;
+    --ink-2:       #1a1a1a;
+    --mute:        #6b6b6b;
+    --faint:       #a0a0a0;
+    --line:        #e2e2e2;
+    --line-2:      #d0d0d0;
+    --accent:      #0f0f0f;   /* single accent = near-black, no red in chrome */
+    --accent-warm: #1a1a1a;
+
+    --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --font-body:    'Barlow', -apple-system, sans-serif;
+    --font-mono:    'JetBrains Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 60px; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+    height: 56px;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+  }
+  .nav-brand {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .nav-brand span { color: var(--faint); }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: .12em; text-transform: uppercase;
+    color: var(--faint); text-decoration: none;
+    padding: 0 14px; line-height: 56px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-date {
+    font-family: var(--font-mono);
+    font-size: 10px; color: var(--faint);
+    letter-spacing: .1em;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 56px; }
+  section { padding: 100px 0; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 96px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-number {
+    position: absolute;
+    right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: clamp(280px, 32vw, 500px);
+    line-height: 1;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+    user-select: none;
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px; font-weight: 500;
+    letter-spacing: .22em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 28px; height: 1px;
+    background: rgba(255,255,255,0.3);
+  }
+  #hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10vw, 148px);
+    line-height: .92;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: var(--white);
+    max-width: 900px;
+  }
+  #hero h1 .accent { color: rgba(255,255,255,0.45); }
+  .hero-sub {
+    font-size: 17px; line-height: 1.65;
+    color: rgba(255,255,255,0.55);
+    max-width: 560px;
+    margin-top: 32px;
+    font-weight: 300;
+  }
+  .hero-sub strong { color: var(--white); font-weight: 500; }
+  .hero-kpis {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid rgba(255,255,255,0.12);
+    margin-top: 72px;
+    max-width: 640px;
+  }
+  .hero-kpi {
+    padding: 32px 0 32px 32px;
+    border-right: 1px solid rgba(255,255,255,0.12);
+  }
+  .hero-kpi:first-child { padding-left: 0; }
+  .hero-kpi:last-child { border-right: none; }
+  .hero-kpi-num {
+    font-family: var(--font-display);
+    font-size: 52px; line-height: 1; font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-kpi-label {
+    font-size: 12px; line-height: 1.5;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: .01em;
+  }
+  .hero-kpi-label strong { color: rgba(255,255,255,0.75); display: block; font-weight: 500; }
+
+  /* ── DIVIDER BAND ── */
+  .band {
+    background: var(--bg-3);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0;
+  }
+  .band-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 56px;
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--ink);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .band-inner span { color: var(--faint); font-size: 13px; letter-spacing: .08em; font-family: var(--font-mono); font-weight: 400; }
+
+  /* ── SECTION LABELS ── */
+  .sec-label {
+    font-family: var(--font-mono);
+    font-size: 10px; font-weight: 500;
+    letter-spacing: .22em; text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .sec-label::before { content: ''; width: 20px; height: 1px; background: var(--line-2); }
+
+  h2.display {
+    font-family: var(--font-display);
+    font-size: clamp(44px, 6vw, 80px);
+    line-height: .95;
+    letter-spacing: .01em;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  h2.display .accent { color: var(--faint); }
+  h3.display {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 3.5vw, 48px);
+    line-height: 1; font-weight: 700;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .lede {
+    font-size: 16px; line-height: 1.7;
+    color: var(--mute);
+    max-width: 680px;
+    margin-top: 24px;
+    font-weight: 400;
+  }
+  .lede strong { color: var(--ink-2); font-weight: 500; }
+
+  /* ── PROBLEM ── */
+  #problem { background: var(--bg-2); }
+  .problem-cols {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 56px;
+    margin-top: 48px;
+    align-items: start;
+  }
+  .problem-bullets {
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid var(--line);
+  }
+  .problem-bullet {
+    display: flex; align-items: center; gap: 20px;
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .problem-bullet:last-child { border-bottom: none; }
+  .problem-bullet.problem-bullet-highlight {
+    background: var(--ink);
+  }
+  .problem-bullet-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    color: var(--faint);
+  }
+  .problem-bullet-highlight .problem-bullet-icon { color: rgba(255,255,255,0.3); }
+  .problem-bullet-icon svg { width: 28px; height: 28px; }
+  .problem-bullet-text {
+    font-size: 15px; line-height: 1.45; color: var(--mute);
+  }
+  .problem-bullet-text strong { color: var(--ink); font-weight: 600; }
+  .problem-bullet-highlight .problem-bullet-text { color: rgba(255,255,255,0.55); }
+  .problem-bullet-highlight .problem-bullet-text strong { color: var(--white); }
+  .problem-col-stats {
+    display: flex; flex-direction: column; gap: 0;
+    border: 1px solid var(--line);
+  }
+  .problem-stat {
+    padding: 24px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+  }
+  .problem-stat:last-child { border-bottom: none; background: var(--ink); }
+  .problem-stat-num {
+    font-family: var(--font-display);
+    font-size: 52px; font-weight: 800; line-height: 1;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .problem-stat:last-child .problem-stat-num { color: var(--white); }
+  .problem-stat-label {
+    font-size: 12px; line-height: 1.5; color: var(--mute);
+  }
+  .problem-stat:last-child .problem-stat-label { color: rgba(255,255,255,0.45); }
+
+  /* ── CURRENT SITUATION ── */
+  #situation { background: var(--bg); }
+  .situation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 48px;
+    border: 1px solid var(--line);
+  }
+  .situation-item {
+    padding: 36px 30px;
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 0;
+    background: var(--bg);
+    transition: background .15s;
+  }
+  .situation-item:last-child { border-right: none; }
+  .situation-item:hover { background: var(--bg-2); }
+  .situation-icon {
+    width: 40px; height: 40px;
+    color: var(--faint);
+    margin-bottom: 20px;
+  }
+  .situation-icon svg { width: 40px; height: 40px; }
+  .situation-num {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 12px;
+  }
+  .situation-title {
+    font-family: var(--font-display);
+    font-size: 24px; font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .situation-body {
+    font-size: 13px; line-height: 1.7;
+    color: var(--mute);
+    flex: 1;
+    margin-bottom: 24px;
+  }
+  .situation-tag {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--white);
+    background: var(--ink);
+    padding: 6px 12px;
+    display: inline-block;
+    margin-top: auto;
+    width: fit-content;
+  }
+  .situation-tag-dark {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  /* ── OPPORTUNITY ── */
+  #opportunity { background: var(--bg); }
+  .opp-numbers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 48px;
+    border: 1px solid var(--line);
+  }
+  .opp-num {
+    background: var(--bg);
+    padding: 48px 40px;
+    border-right: 1px solid var(--line);
+  }
+  .opp-num:last-child { border-right: none; }
+  .opp-num-val {
+    font-family: var(--font-display);
+    font-size: 80px; line-height: 1; font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .opp-num-label {
+    font-size: 14px; line-height: 1.65;
+    color: var(--mute);
+  }
+  .opp-num-label strong { color: var(--ink-2); font-weight: 500; }
+  .opp-benefits {
+    display: flex; align-items: stretch;
+    border: 1px solid var(--line);
+    border-top: none;
+  }
+  .opp-benefit {
+    flex: 1;
+    display: flex; align-items: center; gap: 14px;
+    padding: 20px 24px;
+    background: var(--ink);
+  }
+  .opp-benefit-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+  .opp-benefit-icon {
+    width: 20px; height: 20px; flex-shrink: 0;
+    color: rgba(255,255,255,0.35);
+  }
+  .opp-benefit-icon svg { width: 20px; height: 20px; }
+  .opp-benefit-text {
+    font-size: 13px; font-weight: 500;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.3;
+  }
+
+  .opp-note {
+    margin-top: 28px;
+    font-family: var(--font-mono);
+    font-size: 10.5px; color: var(--faint);
+    letter-spacing: .04em;
+    line-height: 1.8;
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+  }
+  .methodology-row {
+    display: flex; gap: 0;
+    margin-top: 40px;
+    border: 1px solid var(--line);
+  }
+  .method-step {
+    flex: 1;
+    background: var(--bg-2);
+    border-right: 1px solid var(--line);
+    padding: 22px 20px;
+  }
+  .method-step:last-child { border-right: none; }
+  .method-step-num {
+    font-family: var(--font-mono);
+    font-size: 9px; color: var(--faint);
+    letter-spacing: .14em; margin-bottom: 10px; text-transform: uppercase;
+  }
+  .method-step-text { font-size: 13px; line-height: 1.6; color: var(--mute); }
+  .method-step-text strong { color: var(--ink-2); font-weight: 600; }
+  .method-arrow { display: flex; align-items: center; color: var(--line-2); font-size: 16px; padding: 0 4px; }
+
+  /* ── ABOUT ARCHIVE ── */
+  #archive { background: var(--bg-2); }
+  .brand-logos {
+    margin-top: 56px;
+    border-top: 1px solid var(--line);
+    padding-top: 36px;
+  }
+  .brand-logos-label {
+    font-family: var(--font-mono);
+    font-size: 9px; color: var(--faint);
+    letter-spacing: .18em; text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .brand-list { display: flex; gap: 0; flex-wrap: wrap; }
+  .brand-tag {
+    font-family: var(--font-display);
+    font-size: 17px; font-weight: 600;
+    color: var(--faint);
+    padding: 8px 20px;
+    border-right: 1px solid var(--line);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .brand-tag:last-child { border-right: none; }
+  .brand-tag.highlight { color: var(--ink); }
+
+  /* ── CASE STUDIES ── */
+  #casestudies { background: var(--bg); }
+  .case-study {
+    margin-top: 56px;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+  .case-study:first-of-type { margin-top: 40px; }
+  .cs-header {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    border-bottom: 1px solid var(--line);
+  }
+  .cs-brand {
+    padding: 32px;
+    border-right: 1px solid var(--line);
+    background: var(--bg-2);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cs-brand-name {
+    font-family: var(--font-display);
+    font-size: 40px; font-weight: 800;
+    color: var(--ink);
+    letter-spacing: .02em;
+    text-transform: uppercase;
+  }
+  .cs-brand-type {
+    font-family: var(--font-mono);
+    font-size: 9px; color: var(--faint);
+    letter-spacing: .14em; text-transform: uppercase;
+    margin-top: 6px;
+  }
+  .cs-brand-note {
+    font-size: 12px; color: var(--mute);
+    margin-top: 16px;
+    line-height: 1.55;
+  }
+  .cs-headline {
+    padding: 32px 36px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .cs-headline-text {
+    font-family: var(--font-display);
+    font-size: 30px; font-weight: 700; line-height: 1.1;
+    color: var(--ink);
+    max-width: 580px;
+    text-transform: uppercase;
+  }
+  .cs-headline-text .accent { color: var(--faint); }
+  .cs-body {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+  .cs-stat {
+    padding: 28px;
+    border-right: 1px solid var(--line);
+  }
+  .cs-stat:last-child { border-right: none; }
+  .cs-stat-num {
+    font-family: var(--font-display);
+    font-size: 48px; font-weight: 800; color: var(--ink); line-height: 1;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .cs-stat-label { font-size: 12.5px; color: var(--mute); line-height: 1.5; }
+  .cs-stat-label strong { color: var(--ink-2); font-weight: 500; display: block; }
+  .cs-relevance {
+    padding: 24px 28px;
+    background: var(--ink);
+    border-top: 1px solid var(--line);
+    display: flex; gap: 12px; align-items: flex-start;
+    grid-column: 1 / -1;
+  }
+  .cs-relevance-tag {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); white-space: nowrap;
+    padding-top: 2px;
+  }
+  .cs-relevance-text { font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,0.75); }
+  .cs-relevance-text strong { color: var(--white); }
+
+  /* ── TWO PATHS ── */
+  #paths { background: var(--bg-2); }
+  .spectrum-bar {
+    margin-top: 48px;
+    position: relative;
+    height: 3px;
+    background: linear-gradient(90deg, var(--line-2) 0%, var(--ink) 100%);
+  }
+  .spectrum-labels {
+    display: flex; justify-content: space-between;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--faint);
+  }
+  .paths-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .path-card {
+    border: 1px solid var(--line);
+    background: var(--card);
+    overflow: hidden;
+    transition: border-color .2s;
+  }
+  .path-card:hover { border-color: var(--ink); }
+  .path-card.recommended { border-color: var(--ink); border-width: 2px; }
+  .path-header {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .path-name {
+    font-family: var(--font-display);
+    font-size: 36px; font-weight: 800; color: var(--ink);
+    text-transform: uppercase;
+  }
+  .path-badge {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+    padding: 5px 10px;
+    background: var(--ink);
+    color: var(--white);
+  }
+  .path-badge.neutral {
+    background: var(--bg-3);
+    color: var(--mute);
+    border: 1px solid var(--line);
+  }
+  .path-body { padding: 28px 32px; }
+  .path-desc { font-size: 14px; line-height: 1.7; color: var(--mute); margin-bottom: 24px; }
+  .path-desc strong { color: var(--ink-2); font-weight: 500; }
+  .path-features { list-style: none; }
+  .path-features li {
+    display: flex; gap: 10px;
+    font-size: 13.5px; color: var(--mute);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.5;
+  }
+  .path-features li:last-child { border-bottom: none; }
+  .path-features li::before { content: '—'; color: var(--faint); flex-shrink: 0; }
+  .path-footer {
+    padding: 18px 32px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-2);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .path-footer-label {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--faint);
+  }
+  .path-footer-val {
+    font-family: var(--font-mono);
+    font-size: 9px; color: var(--ink);
+  }
+
+  /* ── LOYALTY CONNECT ── */
+  #loyalty { background: var(--bg-2); }
+  .loyalty-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    margin-top: 56px;
+    align-items: center;
+  }
+  .loyalty-diagram { position: relative; }
+  .loyalty-hub {
+    background: var(--ink);
+    padding: 24px 32px;
+    text-align: center;
+    margin: 20px 0;
+  }
+  .loyalty-hub-label {
+    font-family: var(--font-display);
+    font-size: 26px; font-weight: 700; color: var(--white);
+    letter-spacing: .06em; text-transform: uppercase;
+  }
+  .loyalty-hub-sub {
+    font-family: var(--font-mono);
+    font-size: 9px; color: rgba(255,255,255,0.4);
+    letter-spacing: .14em; text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .loyalty-spokes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .loyalty-spoke {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .loyalty-spoke-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--ink); flex-shrink: 0;
+  }
+  .loyalty-spoke-text { font-size: 12px; color: var(--mute); line-height: 1.4; }
+  .loyalty-text h3 {
+    font-family: var(--font-display);
+    font-size: 38px; font-weight: 800; color: var(--ink);
+    line-height: 1; margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .loyalty-text p {
+    font-size: 14px; line-height: 1.7; color: var(--mute);
+    margin-bottom: 16px;
+  }
+  .loyalty-text p strong { color: var(--ink-2); font-weight: 500; }
+  .loyalty-text p:last-child { margin-bottom: 0; }
+
+  /* ── WHY PARTNER ── */
+  #why { background: var(--bg); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    margin-top: 48px;
+    border: 1px solid var(--line);
+  }
+  .why-item {
+    background: var(--bg);
+    padding: 36px 32px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .why-item:nth-child(2n) { border-right: none; }
+  .why-item:nth-child(3), .why-item:nth-child(4) { border-bottom: none; }
+  .why-item-title {
+    font-family: var(--font-display);
+    font-size: 24px; font-weight: 700; color: var(--ink);
+    margin-bottom: 12px; text-transform: uppercase;
+  }
+  .why-item-body { font-size: 13.5px; line-height: 1.7; color: var(--mute); }
+  .why-item-body strong { color: var(--ink-2); font-weight: 500; }
+
+  /* ── NEXT STEPS ── */
+  #next { background: var(--bg-2); }
+  .next-inner {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 56px;
+    align-items: start;
+    margin-top: 56px;
+  }
+  .next-step {
+    display: flex; gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .next-step:last-child { border-bottom: none; }
+  .next-step-num {
+    font-family: var(--font-display);
+    font-size: 48px; font-weight: 800; color: var(--line-2);
+    line-height: 1; flex-shrink: 0; width: 56px;
+  }
+  .next-step-title {
+    font-size: 15px; font-weight: 600;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .next-step-body { font-size: 13.5px; line-height: 1.6; color: var(--mute); }
+  .next-card {
+    background: var(--ink);
+    padding: 36px 32px;
+    position: sticky; top: 76px;
+  }
+  .next-card-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4); margin-bottom: 20px;
+  }
+  .next-card-title {
+    font-family: var(--font-display);
+    font-size: 34px; font-weight: 800; color: var(--white);
+    line-height: 1; margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .next-card-body {
+    font-size: 13.5px; line-height: 1.7; color: rgba(255,255,255,0.55);
+    margin-bottom: 28px;
+  }
+  .next-card-body strong { color: var(--white); font-weight: 500; }
+  .next-card-line {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 20px;
+    font-family: var(--font-mono);
+    font-size: 10px; color: rgba(255,255,255,0.35);
+    letter-spacing: .08em; line-height: 2;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 24px 56px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono);
+    font-size: 10px; color: rgba(255,255,255,0.3);
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  footer span { color: rgba(255,255,255,0.6); }
+
+  /* ── STACK ── */
+  .stack-wrap {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 0;
+  }
+  .stack-axis {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 8px;
+    padding: 16px 0;
+    border-right: 1px solid var(--line);
+  }
+  .stack-axis-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--faint);
+  }
+  .stack-axis-arrow { color: var(--faint); font-size: 12px; }
+  .stack-layers { flex: 1; }
+  .stack-layer {
+    display: grid;
+    grid-template-columns: 52px 200px 1fr;
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+    transition: background .15s;
+  }
+  .stack-layer:last-child { border-bottom: none; }
+  .stack-layer:hover { background: var(--bg-2); }
+  .stack-icon {
+    display: flex; align-items: center; justify-content: center;
+    background: var(--ink);
+    width: 52px;
+  }
+  .stack-icon svg { width: 20px; height: 20px; color: var(--white); }
+  .stack-layer-name {
+    padding: 28px 24px;
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--bg-2);
+  }
+  .stack-layer-name small {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--faint); display: block; margin-bottom: 6px;
+  }
+  .stack-layer-name strong {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 700; color: var(--ink);
+    letter-spacing: .02em; text-transform: uppercase;
+  }
+  .stack-layer-detail {
+    padding: 22px 28px;
+    font-size: 13px; line-height: 1.7; color: var(--mute);
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 12px;
+  }
+  .stack-layer-detail p { margin: 0; }
+  .stack-layer-detail strong { color: var(--ink-2); font-weight: 500; }
+  .stack-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .stack-pill {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 3px 9px;
+    background: var(--bg-3); color: var(--mute);
+    border: 1px solid var(--line);
+  }
+
+  /* ── OPTIONS (TABBED) ── */
+  #options { background: var(--bg-2); }
+  .opts-wrap {
+    margin-top: 40px;
+    border: 1px solid var(--line);
+  }
+  .opts-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--line);
+  }
+  .opts-tab {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 20px 24px;
+    background: var(--bg-2);
+    border: none; border-right: 1px solid var(--line);
+    cursor: pointer; text-align: left;
+    transition: background .15s;
+  }
+  .opts-tab:last-child { border-right: none; }
+  .opts-tab:hover { background: var(--bg-3); }
+  .opts-tab.active { background: var(--white); border-bottom: 2px solid var(--ink); margin-bottom: -1px; }
+  .opts-tab-num {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--faint);
+  }
+  .opts-tab.active .opts-tab-num { color: var(--ink); }
+  .opts-tab-name {
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 700;
+    color: var(--faint); text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .opts-tab.active .opts-tab-name { color: var(--ink); }
+  .opts-panels { background: var(--white); }
+  .opts-panel {
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .opts-panel.active { display: grid; }
+  .opts-panel-left {
+    padding: 40px 36px;
+    border-right: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .opts-panel-badge {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+    display: inline-block; padding: 5px 10px;
+    background: var(--ink); color: var(--white);
+    width: fit-content;
+  }
+  .opts-panel-badge.neutral {
+    background: var(--bg-3); color: var(--faint);
+    border: 1px solid var(--line);
+  }
+  .opts-panel-title {
+    font-family: var(--font-display);
+    font-size: 36px; font-weight: 800; line-height: 1.05;
+    color: var(--ink); text-transform: uppercase;
+  }
+  .opts-panel-desc {
+    font-size: 14px; line-height: 1.7; color: var(--mute);
+    padding-top: 4px;
+  }
+  .opts-panel-right {
+    padding: 40px 36px;
+    display: flex; flex-direction: column; gap: 32px;
+  }
+  .opts-verdict-label {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 12px;
+  }
+  .opts-verdict-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .opts-verdict-list li {
+    font-size: 13.5px; line-height: 1.55; color: var(--mute);
+    display: flex; gap: 10px;
+  }
+  .opts-verdict-list li::before { content: '—'; color: var(--line-2); flex-shrink: 0; }
+
+  /* ── MODEL FLOW DROPDOWNS ── */
+  .model-flow-trigger {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 18px;
+    padding: 10px 14px;
+    background: var(--bg-3);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--mute);
+    transition: background .15s, border-color .15s;
+    user-select: none;
+  }
+  .model-flow-trigger:hover { background: var(--line); border-color: var(--ink); color: var(--ink); }
+  .model-flow-trigger .trigger-arrow {
+    color: var(--faint); font-size: 11px;
+    transition: transform .3s;
+  }
+  .model-flow-trigger.open { background: var(--ink); color: var(--white); border-color: var(--ink); }
+  .model-flow-trigger.open .trigger-arrow { color: rgba(255,255,255,0.5); transform: rotate(180deg); }
+  .model-flow-panel {
+    display: none;
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-2);
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 48px 56px;
+    box-sizing: border-box;
+    margin-top: 0;
+    grid-column: 1 / -1;
+  }
+  .model-flow-panel.open { display: block; }
+  .flow-panel-inner { max-width: 1200px; margin: 0 auto; }
+  .flow-panel-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 8px;
+  }
+  .flow-panel-title {
+    font-family: var(--font-display);
+    font-size: 30px; font-weight: 700; color: var(--ink);
+    margin-bottom: 32px; text-transform: uppercase;
+  }
+  .flow-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .flow-gallery.p2p-gallery { grid-template-columns: repeat(7, 1fr); }
+  .flow-gallery-img {
+    width: 100%; display: block;
+    border: 1px solid var(--line);
+  }
+  .flow-gallery-label {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink); margin-top: 10px; margin-bottom: 4px;
+  }
+  .flow-gallery-caption { font-size: 11px; line-height: 1.6; color: var(--mute); }
+
+  /* ── RANGE / MODELS ── */
+  #range { background: var(--bg); }
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 48px;
+    border: 1px solid var(--line);
+    overflow: visible;
+    position: relative;
+  }
+  .model-card {
+    background: var(--bg);
+    padding: 36px 30px;
+    border-right: 1px solid var(--line);
+    transition: background .15s;
+  }
+  .model-card:last-child { border-right: none; }
+  .model-card:hover { background: var(--bg-2); }
+  .model-tag {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 14px;
+  }
+  .model-title {
+    font-family: var(--font-display);
+    font-size: 36px; font-weight: 800; line-height: 1; color: var(--ink);
+    margin-bottom: 14px; text-transform: uppercase;
+  }
+  .model-desc {
+    font-size: 13px; line-height: 1.7; color: var(--mute);
+    margin-bottom: 18px;
+  }
+  .model-desc strong { color: var(--ink-2); font-weight: 500; }
+  .model-meta {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--faint);
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .model-card.active-path {
+    background: var(--ink);
+  }
+  .model-card.active-path .model-tag { color: rgba(255,255,255,0.4); }
+  .model-card.active-path .model-title { color: var(--white); }
+  .model-card.active-path .model-desc { color: rgba(255,255,255,0.55); }
+  .model-card.active-path .model-desc strong { color: rgba(255,255,255,0.85); }
+  .model-card.active-path .model-meta { color: rgba(255,255,255,0.3); border-color: rgba(255,255,255,0.12); }
+  .model-card.active-path .model-flow-trigger {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.7);
+  }
+  .model-card.active-path .model-flow-trigger:hover {
+    background: rgba(255,255,255,0.15);
+    color: var(--white);
+  }
+  .model-card.active-path .model-flow-trigger.open {
+    background: var(--white);
+    color: var(--ink);
+    border-color: var(--white);
+  }
+
+  /* ── LOGISTICS PANEL ── */
+  .logistics-steps {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+    border: 1px solid var(--line);
+    margin-bottom: 0;
+  }
+  .logistics-step {
+    padding: 28px 22px;
+    border-right: 1px solid var(--line);
+    background: var(--bg);
+    position: relative;
+    transition: background .15s;
+  }
+  .logistics-step:last-child { border-right: none; }
+  .logistics-step:hover { background: var(--bg-3); }
+  .logistics-step.active { background: var(--ink); }
+  .logistics-icon {
+    width: 48px; height: 48px;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  .logistics-step.active .logistics-icon { color: var(--white); }
+  .logistics-step-num {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 8px;
+  }
+  .logistics-step.active .logistics-step-num { color: rgba(255,255,255,0.35); }
+  .logistics-step-title {
+    font-family: var(--font-display);
+    font-size: 17px; font-weight: 700;
+    color: var(--ink); line-height: 1.1;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .logistics-step.active .logistics-step-title { color: var(--white); }
+  .logistics-step-body {
+    font-size: 11.5px; line-height: 1.65;
+    color: var(--mute);
+    margin-bottom: 16px;
+  }
+  .logistics-step.active .logistics-step-body { color: rgba(255,255,255,0.5); }
+  .logistics-step-tag {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--faint);
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+  .logistics-step.active .logistics-step-tag {
+    color: rgba(255,255,255,0.3);
+    border-color: rgba(255,255,255,0.12);
+  }
+  .logistics-footer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--ink);
+    margin-top: 0;
+  }
+  .logistics-footer-item {
+    padding: 18px 22px;
+    border-right: 1px solid var(--line);
+  }
+  .logistics-footer-item:last-child { border-right: none; }
+  .logistics-footer-label {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 5px;
+  }
+  .logistics-footer-val {
+    font-size: 12.5px; color: var(--ink); font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* ── OPPORTUNITY CUSTOMER STATS ── */
+  .opp-customer-stats {
+    margin-top: 48px;
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--ink);
+  }
+  .opp-cs-header {
+    padding: 32px 40px;
+    border-bottom: 1px solid var(--line);
+    background: var(--ink);
+    display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  }
+  .opp-cs-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 9px; letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    white-space: nowrap;
+  }
+  .opp-cs-title {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 700; line-height: 1.05;
+    color: var(--white);
+    text-transform: uppercase;
+    text-align: right;
+  }
+  .opp-cs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .opp-cs-stat {
+    padding: 32px 28px;
+    border-right: 1px solid var(--line);
+    background: var(--bg);
+    transition: background .15s;
+  }
+  .opp-cs-stat:last-child { border-right: none; }
+  .opp-cs-stat:hover { background: var(--bg-2); }
+  .opp-cs-num {
+    font-family: var(--font-display);
+    font-size: 64px; font-weight: 800; line-height: 1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .opp-cs-label {
+    font-size: 12px; font-weight: 600;
+    color: var(--ink-2);
+    margin-bottom: 14px;
+    line-height: 1.4;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 14px;
+  }
+  .opp-cs-body {
+    font-size: 12px; line-height: 1.7;
+    color: var(--mute);
+  }
+
+  /* ── CASE STUDY EMBED ── */
+  .cs-embed-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 28px;
+    background: var(--bg-2);
+    border-top: 1px solid var(--line);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--mute);
+    transition: background .15s, color .15s;
+    user-select: none;
+  }
+  .cs-embed-bar:hover { background: var(--bg-3); color: var(--ink); }
+  .cs-embed-bar.open { background: var(--ink); color: rgba(255,255,255,0.6); }
+  .cs-embed-bar.open .cs-embed-arrow { color: rgba(255,255,255,0.4); transform: rotate(180deg); }
+  .cs-embed-bar-left { display: flex; align-items: center; gap: 10px; }
+  .cs-embed-arrow { font-size: 10px; transition: transform .3s, color .2s; color: var(--faint); }
+  .cs-embed-panel { display: none; border-top: 2px solid var(--ink); }
+  .cs-embed-panel.open { display: block; }
+  .cs-embed-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 16px;
+    background: var(--ink);
+  }
+  .cs-embed-url {
+    display: flex; align-items: center; gap: 7px;
+    font-family: var(--font-mono);
+    font-size: 10px; color: rgba(255,255,255,0.35);
+    letter-spacing: .06em;
+  }
+  .cs-embed-open {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: .1em;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    transition: color .15s;
+  }
+  .cs-embed-open:hover { color: var(--white); }
+  .cs-embed-frame {
+    width: 100%;
+    height: 680px;
+    border: none;
+    display: block;
+    background: var(--bg);
+  }
+
+  /* ── TRANSITIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity .55s ease, transform .55s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Archive <span>×</span> TaylorMade</div>
+  <ul class="nav-links">
+    <li><a href="#problem">The Problem</a></li>
+    <li><a href="#situation">Today</a></li>
+    <li><a href="#opportunity">Opportunity</a></li>
+    <li><a href="#archive">The Stack</a></li>
+    <li><a href="#options">Options</a></li>
+    <li><a href="#casestudies">Case Studies</a></li>
+  </ul>
+  <div class="nav-date">July 8, 2026 · Confidential</div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-number">$0</div>
+  <div class="container">
+    <div class="hero-eyebrow">Archive × TaylorMade · Resale Partnership</div>
+    <h1 class="display">Own Your<br>Second-Hand<br>Market.</h1>
+    <p class="hero-sub">Golf is growing. But the fastest-growing segment of new golfers isn't buying new clubs — they're buying used. A $405M U.S. used equipment market is active right now. <strong>TaylorMade sees $0 of it.</strong></p>
+
+    <div class="hero-kpis">
+      <div class="hero-kpi">
+        <div class="hero-kpi-num">22.5%</div>
+        <div class="hero-kpi-label"><strong>TaylorMade's new purchase market share</strong> Of new club sales globally, per 2024 industry data</div>
+      </div>
+      <div class="hero-kpi">
+        <div class="hero-kpi-num">0%</div>
+        <div class="hero-kpi-label"><strong>TaylorMade's secondhand market share</strong> No resale program. No data. No revenue from the used market in their own branded clubs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="sec-label fade-up">The Problem</div>
+    <h2 class="display fade-up">Golf Is Growing.<br>Clubs Are Getting<br>More Expensive.<br><span class="accent">More Customers Are<br>Shopping Resale.</span></h2>
+
+    <div class="problem-cols fade-up">
+      <div class="problem-col-main">
+        <div class="problem-bullets">
+          <div class="problem-bullet">
+            <div class="problem-bullet-icon">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="14" r="7" stroke="currentColor" stroke-width="1.8"/><path d="M13 14 Q14 12 16 14 Q18 16 19 14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M14 11 Q15 9.5 16 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M16 21V28" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 28H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="problem-bullet-text">The game of golf continues to grow to <strong>new highs</strong></div>
+          </div>
+          <div class="problem-bullet">
+            <div class="problem-bullet-icon">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 24L14 14L19 19L26 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 10H26V14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="problem-bullet-text">New club prices have never been <strong>higher</strong></div>
+          </div>
+          <div class="problem-bullet">
+            <div class="problem-bullet-icon">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M16 10V16L20 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </div>
+            <div class="problem-bullet-text">Newer golfers tend to buy second-hand — and it's becoming <strong>more common with weekend and casual golfers too</strong></div>
+          </div>
+          <div class="problem-bullet problem-bullet-highlight">
+            <div class="problem-bullet-icon">
+              <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="16" cy="16" r="11" stroke="currentColor" stroke-width="1.8"/><path d="M16 10V16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="20" r="1.2" fill="currentColor"/></svg>
+            </div>
+            <div class="problem-bullet-text"><strong>All second-hand transactions happen without TaylorMade</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-col-stats">
+        <div class="problem-stat">
+          <div class="problem-stat-num">$405M</div>
+          <div class="problem-stat-label">U.S. used golf equipment market annually</div>
+        </div>
+        <div class="problem-stat">
+          <div class="problem-stat-num">$0</div>
+          <div class="problem-stat-label">TaylorMade's share of that market today</div>
+        </div>
+        <div class="problem-stat">
+          <div class="problem-stat-num">0</div>
+          <div class="problem-stat-label">Used-club buyer profiles in TM's CRM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT SITUATION -->
+<section id="situation">
+  <div class="container">
+    <div class="sec-label fade-up">Current Situation</div>
+    <h2 class="display fade-up">Here's Where<br><span class="accent">Things Stand Today.</span></h2>
+
+    <div class="situation-grid fade-up">
+
+      <div class="situation-item">
+        <div class="situation-num">01</div>
+        <div class="situation-title">Trade-Up Works —<br>For One Customer</div>
+        <div class="situation-body">Keeps committed upgraders in the TM ecosystem. Everyone else — sellers not ready to buy new, and every used-club buyer — is out of reach.</div>
+        <div class="situation-tag">Scope: new purchase customers only</div>
+      </div>
+
+      <div class="situation-item">
+        <div class="situation-num">02</div>
+        <div class="situation-title">Trade-Ins Go<br>Straight to GlobalGolf</div>
+        <div class="situation-body">GG grades them, lists them at retail margin, and builds their own customer relationship — across TM and every competing brand.</div>
+        <div class="situation-tag situation-tag-dark">TM funds someone else's resale business</div>
+      </div>
+
+      <div class="situation-item">
+        <div class="situation-num">03</div>
+        <div class="situation-title">GG Is the "Official"<br>TM Pre-Owned Partner</div>
+        <div class="situation-body">But the experience is a generic multi-brand marketplace. No loyalty. No CRM entry. No path back to TaylorMade.</div>
+        <div class="situation-tag">The brand experience TM can't control</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITY -->
+<section id="opportunity">
+  <div class="container">
+    <div class="sec-label fade-up">The Opportunity</div>
+    <h2 class="display fade-up">TaylorMade Should Own<br>Its Secondhand Market —<br><span class="accent">And Here's What<br>That Unlocks.</span></h2>
+    <p class="lede fade-up">Re-entering branded resale means taking back control of the secondhand market, driving a new revenue stream, and fueling the DTC business with customers TM can't reach today.</p>
+
+    <div class="opp-numbers fade-up">
+      <div class="opp-num">
+        <div class="opp-num-val">~$405M</div>
+        <div class="opp-num-label"><strong>U.S. used golf club market</strong><br>Active right now, on eBay, GlobalGolf, 2nd Swing, and Facebook. None of it touches TM.</div>
+      </div>
+      <div class="opp-num">
+        <div class="opp-num-val">$12M</div>
+        <div class="opp-num-label"><strong>Revenue at just 3% market capture</strong><br>Applied to the ~$91M in TM-branded clubs changing hands annually. That's the starting line, not the ceiling.</div>
+      </div>
+    </div>
+
+    <div class="opp-benefits fade-up">
+      <div class="opp-benefit">
+        <div class="opp-benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="opp-benefit-text">Customer acquisition at scale</div>
+      </div>
+      <div class="opp-benefit-divider"></div>
+      <div class="opp-benefit">
+        <div class="opp-benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="opp-benefit-text">Increased customer lifetime value</div>
+      </div>
+      <div class="opp-benefit-divider"></div>
+      <div class="opp-benefit">
+        <div class="opp-benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="opp-benefit-text">More Team TaylorMade sign-ups &amp; ways to earn</div>
+      </div>
+      <div class="opp-benefit-divider"></div>
+      <div class="opp-benefit">
+        <div class="opp-benefit-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        </div>
+        <div class="opp-benefit-text">Mainline upspend from brand credit</div>
+      </div>
+    </div>
+
+    <div class="opp-note fade-up">
+      Methodology: Global golf equipment market $9B+ (2025 industry estimates). Used equipment ≈ 10% of total = ~$900M global used market. U.S. share ≈ 45% = ~$405M U.S. used club market annually. TM's ~22.5% new-equipment share applied to U.S. used market = ~$91M in TM-branded used club transactions per year. 3% capture rate of TM-branded volume = ~$12M. These are directional estimates for sizing the conversation — not revenue projections or guarantees.
+    </div>
+
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="band">
+  <div class="band-inner">
+    Why Archive?
+    <span>The Platform ↓</span>
+  </div>
+</div>
+
+<!-- ARCHIVE -->
+<section id="archive">
+  <div class="container">
+    <div class="sec-label fade-up">About Archive</div>
+    <h2 class="display fade-up">The Resale Platform<br>Built for Brands<br><span class="accent">That Care About Control.</span></h2>
+    <p class="lede fade-up">Archive powers branded resale for leading consumer brands — including hard goods. We handle the technology, operations, and customer experience so your team doesn't have to. You keep the brand, the data, and the margin.</p>
+
+    <div class="stack-wrap fade-up">
+      <div class="stack-axis">
+        <div class="stack-axis-arrow">▲</div>
+        <div class="stack-axis-label">The Archive Stack</div>
+        <div class="stack-axis-arrow">▼</div>
+      </div>
+      <div class="stack-layers">
+
+        <div class="stack-layer" style="display:flex; flex-wrap:wrap; grid-template-columns:unset;">
+          <div class="stack-icon" style="flex-shrink:0; width:52px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><circle cx="17" cy="6" r="3"/><path d="M21 21v-1a3 3 0 0 0-2-2.8"/></svg>
+          </div>
+          <div class="stack-layer-name" style="flex-shrink:0; width:200px;">
+            <small>Consumer Layer</small>
+            <strong>The Storefront</strong>
+          </div>
+          <div class="stack-layer-detail" style="flex:1; min-width:0;">
+            <p><strong>Branded sub-sites, trade-in flows, PDP integrations, and peer-to-peer listings.</strong> Every consumer surface where resale happens — built to TM's brand standards, embedded into TM's branded resale site, configurable per program model. The customer never leaves the TM experience.</p>
+            <div class="stack-pills">
+              <span class="stack-pill">TM Pre-Owned Sub-Site</span>
+              <span class="stack-pill">Trade-In Web Flow</span>
+              <span class="stack-pill">PDP Cross-Sell</span>
+              <span class="stack-pill">P2P Listings</span>
+              <span class="stack-pill">Identity / SSO</span>
+            </div>
+          </div>
+          <!-- Full-width embed trigger -->
+          <div style="width:100%; border-top: 1px solid var(--line);">
+            <div class="cs-embed-bar" onclick="toggleEmbed('stack-storefront-embed', this)">
+              <div class="cs-embed-bar-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>See a live example: cyclon.on.com/en-us</span>
+              </div>
+              <span class="cs-embed-arrow">▼</span>
+            </div>
+            <div class="cs-embed-panel" id="stack-storefront-embed">
+              <div class="cs-embed-toolbar">
+                <div class="cs-embed-url">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  cyclon.on.com
+                </div>
+                <a href="https://cyclon.on.com/en-us" target="_blank" class="cs-embed-open">Open in new tab ↗</a>
+              </div>
+              <iframe src="https://cyclon.on.com/en-us" class="cs-embed-frame" title="On Cyclon — powered by Archive" loading="lazy" allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-layer" style="display:flex; flex-wrap:wrap; grid-template-columns:unset;">
+          <div class="stack-icon" style="flex-shrink:0; width:52px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2v.3h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg>
+          </div>
+          <div class="stack-layer-name" style="flex-shrink:0; width:200px;">
+            <small>Business Layer</small>
+            <strong>The Operating System</strong>
+          </div>
+          <div class="stack-layer-detail" style="flex:1; min-width:0;">
+            <p><strong>Pricing intelligence, item-level data, payments, gift cards, and customer 360 reporting.</strong> Archive's pricing models price by SKU and condition in real time. Gift card integrations are native. Every transaction flows back into TM's CRM and loyalty program — seller and buyer both captured.</p>
+            <div class="stack-pills">
+              <span class="stack-pill">Dynamic Pricing</span>
+              <span class="stack-pill">Item Intelligence</span>
+              <span class="stack-pill">Payments</span>
+              <span class="stack-pill">Gift Cards</span>
+              <span class="stack-pill">C360 Reporting</span>
+              <span class="stack-pill">Margin Optimization</span>
+            </div>
+          </div>
+          <div style="width:100%; border-top: 1px solid var(--line);">
+            <div class="cs-embed-bar" onclick="toggleEmbed('os-agentic-embed', this)">
+              <div class="cs-embed-bar-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M2 12h3m14 0h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/></svg>
+                <span>Agentic recommendations — how it works</span>
+              </div>
+              <span class="cs-embed-arrow">▼</span>
+            </div>
+            <div class="cs-embed-panel" id="os-agentic-embed" style="background:var(--bg-2); padding:40px 48px;">
+              <svg width="100%" viewBox="0 0 680 440" role="img">
+                <title>Archive operating system — agentic recommendations, human approval</title>
+                <desc>Three capability columns feeding into an AI recommendation with a real P-790 example, through human approval to execution</desc>
+                <defs>
+                  <marker id="os-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
+
+                <!-- Top three capability boxes -->
+                <rect x="50" y="40" width="170" height="52" rx="6" fill="var(--bg-3)" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;fill:var(--ink);text-transform:uppercase;letter-spacing:.04em;" x="135" y="67" text-anchor="middle" dominant-baseline="central">Merchandising</text>
+
+                <rect x="255" y="40" width="170" height="52" rx="6" fill="var(--bg-3)" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;fill:var(--ink);text-transform:uppercase;letter-spacing:.04em;" x="340" y="67" text-anchor="middle" dominant-baseline="central">Pricing</text>
+
+                <rect x="460" y="40" width="170" height="52" rx="6" fill="var(--bg-3)" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;fill:var(--ink);text-transform:uppercase;letter-spacing:.04em;" x="545" y="67" text-anchor="middle" dominant-baseline="central">Inventory</text>
+
+                <!-- Arrows down -->
+                <line x1="135" y1="92" x2="135" y2="150" stroke="var(--line-2)" stroke-width="1" marker-end="url(#os-arrow)"/>
+                <line x1="340" y1="92" x2="340" y2="150" stroke="var(--line-2)" stroke-width="1" marker-end="url(#os-arrow)"/>
+                <line x1="545" y1="92" x2="545" y2="150" stroke="var(--line-2)" stroke-width="1" marker-end="url(#os-arrow)"/>
+
+                <!-- Agent layer -->
+                <rect x="50" y="150" width="580" height="52" rx="6" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;fill:#ffffff;text-transform:uppercase;letter-spacing:.06em;" x="340" y="177" text-anchor="middle" dominant-baseline="central">Archive agent surfaces recommendations</text>
+
+                <!-- Example callout -->
+                <rect x="50" y="218" width="580" height="60" rx="4" fill="var(--bg)" stroke="var(--line-2)" stroke-width="0.5" stroke-dasharray="5 3"/>
+                <text style="font-family:'Barlow Mono',monospace;font-size:10px;fill:var(--faint);letter-spacing:.12em;text-transform:uppercase;" x="66" y="238" dominant-baseline="central">Live example</text>
+                <text style="font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;fill:var(--ink);" x="340" y="244" text-anchor="middle" dominant-baseline="central">2019 TaylorMade P-790 irons — above-average sell-through rate</text>
+                <text style="font-family:'Barlow',sans-serif;font-size:12px;fill:var(--mute);" x="340" y="264" text-anchor="middle" dominant-baseline="central">Recommend increasing list price by 12% to capture additional margin</text>
+
+                <!-- Arrow to approval -->
+                <line x1="340" y1="278" x2="340" y2="316" stroke="var(--line-2)" stroke-width="1" marker-end="url(#os-arrow)"/>
+
+                <!-- Approval gate -->
+                <rect x="170" y="316" width="340" height="56" rx="6" fill="var(--bg-3)" stroke="var(--line-2)" stroke-width="1"/>
+                <text style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;fill:var(--ink);text-transform:uppercase;letter-spacing:.04em;" x="340" y="339" text-anchor="middle" dominant-baseline="central">TM team reviews &amp; approves</text>
+                <text style="font-family:'Barlow',sans-serif;font-size:12px;fill:var(--mute);" x="340" y="358" text-anchor="middle" dominant-baseline="central">Approve, edit, or dismiss — you stay in control</text>
+
+                <!-- Arrow to execution -->
+                <line x1="340" y1="372" x2="340" y2="408" stroke="var(--line-2)" stroke-width="1" marker-end="url(#os-arrow)"/>
+
+                <!-- Execution bar -->
+                <rect x="50" y="408" width="580" height="18" rx="4" fill="var(--ink)" stroke="var(--ink)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow',sans-serif;font-size:11px;fill:rgba(255,255,255,0.55);" x="340" y="417" text-anchor="middle" dominant-baseline="central">Action executes — margin captured, no manual weeds</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-layer" style="display:flex; flex-wrap:wrap; grid-template-columns:unset;">
+          <div class="stack-icon" style="flex-shrink:0; width:52px;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="18" rx="2"/><path d="M8 2v4"/><path d="M16 2v4"/><path d="M9 14l2 2 4-4"/></svg>
+          </div>
+          <div class="stack-layer-name" style="flex-shrink:0; width:200px;">
+            <small>Logistics Layer</small>
+            <strong>The Network</strong>
+          </div>
+          <div class="stack-layer-detail" style="flex:1; min-width:0;">
+            <p><strong>WMS, intake grading, refurb routing, and 3PL integrations.</strong> Archive's warehouse management system runs in production today. Every inbound unit is graded to brand standards, routed to resale or refurb, and channel-optimized — without TM standing up its own operations infrastructure.</p>
+            <div class="stack-pills">
+              <span class="stack-pill">Archive WMS</span>
+              <span class="stack-pill">Intake & Grading</span>
+              <span class="stack-pill">3PL Network</span>
+              <span class="stack-pill">Refurb Routing</span>
+              <span class="stack-pill">Reverse Logistics</span>
+            </div>
+          </div>
+          <div style="width:100%; border-top: 1px solid var(--line);">
+            <div class="cs-embed-bar" onclick="toggleEmbed('network-flow-embed', this)">
+              <div class="cs-embed-bar-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
+                <span>How a club moves through the 3PL</span>
+              </div>
+              <span class="cs-embed-arrow">▼</span>
+            </div>
+            <div class="cs-embed-panel" id="network-flow-embed" style="background:var(--bg-2); padding:40px 48px;">
+              <svg width="100%" viewBox="0 0 680 480" role="img">
+                <title>Golf club 3PL processing flow</title>
+                <desc>Eight processing stages with scanning at each step feeding data back to TaylorMade in real time</desc>
+                <defs>
+                  <marker id="flow-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                    <path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </marker>
+                </defs>
+
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:15px; font-weight:700; fill:var(--ink); letter-spacing:.04em; text-transform:uppercase;" x="340" y="32" text-anchor="middle">Club processing at the 3PL</text>
+                <text style="font-family:'Barlow',sans-serif; font-size:12px; fill:var(--mute);" x="340" y="52" text-anchor="middle">Every step is scanned · All data synced to TaylorMade in real time</text>
+
+                <!-- Spine -->
+                <line x1="60" y1="200" x2="620" y2="200" stroke="var(--line-2)" stroke-width="1.5"/>
+
+                <!-- Step circles -->
+                <!-- 8 nodes at x: 80,154,228,302,376,450,524,598 -->
+
+                <!-- 01 Receive & sort — label above -->
+                <circle cx="80" cy="200" r="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; fill:var(--ink);" x="80" y="204" text-anchor="middle" dominant-baseline="central">01</text>
+                <line x1="80" y1="176" x2="80" y2="118" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; fill:var(--ink); text-transform:uppercase;" x="80" y="102" text-anchor="middle">Receive</text>
+                <text style="font-family:'Barlow',sans-serif; font-size:11px; fill:var(--mute);" x="80" y="116" text-anchor="middle">&amp; sort</text>
+
+                <!-- 02 Condition grade — label below -->
+                <circle cx="154" cy="200" r="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; fill:var(--ink);" x="154" y="204" text-anchor="middle" dominant-baseline="central">02</text>
+                <line x1="154" y1="224" x2="154" y2="282" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; fill:var(--ink); text-transform:uppercase;" x="154" y="296" text-anchor="middle">Condition</text>
+                <text style="font-family:'Barlow',sans-serif; font-size:11px; fill:var(--mute);" x="154" y="310" text-anchor="middle">grade</text>
+
+                <!-- 03 Clean — label above -->
+                <circle cx="228" cy="200" r="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; fill:var(--ink);" x="228" y="204" text-anchor="middle" dominant-baseline="central">03</text>
+                <line x1="228" y1="176" x2="228" y2="118" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; fill:var(--ink); text-transform:uppercase;" x="228" y="102" text-anchor="middle">Clean</text>
+                <text style="font-family:'Barlow',sans-serif; font-size:11px; fill:var(--mute);" x="228" y="116" text-anchor="middle">if needed</text>
+
+                <!-- 04 Refurbish — label below -->
+                <circle cx="302" cy="200" r="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; fill:var(--ink);" x="302" y="204" text-anchor="middle" dominant-baseline="central">04</text>
+                <line x1="302" y1="224" x2="302" y2="282" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; fill:var(--ink); text-transform:uppercase;" x="302" y="296" text-anchor="middle">Refurbish</text>
+                <text style="font-family:'Barlow',sans-serif; font-size:11px; fill:var(--mute);" x="302" y="310" text-anchor="middle">if needed</text>
+
+                <!-- 05 Photograph — label above -->
+                <circle cx="376" cy="200" r="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; fill:var(--ink);" x="376" y="204" text-anchor="middle" dominant-baseline="central">05</text>
+                <line x1="376" y1="176" x2="376" y2="118" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; fill:var(--ink); text-transform:uppercase;" x="376" y="102" text-anchor="middle">Photograph</text>
+                <text style="font-family:'Barlow',sans-serif; font-size:11px; fill:var(--mute);" x="376" y="116" text-anchor="middle">if needed</text>
+
+                <!-- 06 List for resale — label below -->
+                <circle cx="450" cy="200" r="24" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; fill:#ffffff;" x="450" y="204" text-anchor="middle" dominant-baseline="central">06</text>
+                <line x1="450" y1="224" x2="450" y2="282" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; fill:var(--ink); text-transform:uppercase;" x="450" y="296" text-anchor="middle">List</text>
+                <text style="font-family:'Barlow',sans-serif; font-size:11px; fill:var(--mute);" x="450" y="310" text-anchor="middle">for resale</text>
+
+                <!-- 07 Pick & pack — label above -->
+                <circle cx="524" cy="200" r="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; fill:var(--ink);" x="524" y="204" text-anchor="middle" dominant-baseline="central">07</text>
+                <line x1="524" y1="176" x2="524" y2="118" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; fill:var(--ink); text-transform:uppercase;" x="524" y="102" text-anchor="middle">Pick &amp; pack</text>
+                <text style="font-family:'Barlow',sans-serif; font-size:11px; fill:var(--mute);" x="524" y="116" text-anchor="middle">on sale</text>
+
+                <!-- 08 Ship — label below -->
+                <circle cx="598" cy="200" r="24" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:13px; font-weight:700; fill:var(--ink);" x="598" y="204" text-anchor="middle" dominant-baseline="central">08</text>
+                <line x1="598" y1="224" x2="598" y2="282" stroke="var(--line-2)" stroke-width="0.5"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; fill:var(--ink); text-transform:uppercase;" x="598" y="296" text-anchor="middle">Ship</text>
+                <text style="font-family:'Barlow',sans-serif; font-size:11px; fill:var(--mute);" x="598" y="310" text-anchor="middle">to buyer</text>
+
+                <!-- Scan diamonds -->
+                <g opacity="0.4">
+                  <polygon points="80,157 86,164 80,171 74,164" fill="var(--ink)"/>
+                  <polygon points="154,157 160,164 154,171 148,164" fill="var(--ink)"/>
+                  <polygon points="228,157 234,164 228,171 222,164" fill="var(--ink)"/>
+                  <polygon points="302,157 308,164 302,171 296,164" fill="var(--ink)"/>
+                  <polygon points="376,157 382,164 376,171 370,164" fill="var(--ink)"/>
+                  <polygon points="450,157 456,164 450,171 444,164" fill="var(--ink)"/>
+                  <polygon points="524,157 530,164 524,171 518,164" fill="var(--ink)"/>
+                  <polygon points="598,157 604,164 598,171 592,164" fill="var(--ink)"/>
+                </g>
+
+                <!-- Dashed lines from diamonds down to TM bar -->
+                <g stroke="var(--line-2)" stroke-width="0.5" stroke-dasharray="3 4" opacity="0.5">
+                  <line x1="80" y1="171" x2="80" y2="382"/>
+                  <line x1="154" y1="171" x2="154" y2="382"/>
+                  <line x1="228" y1="171" x2="228" y2="382"/>
+                  <line x1="302" y1="171" x2="302" y2="382"/>
+                  <line x1="376" y1="171" x2="376" y2="382"/>
+                  <line x1="450" y1="171" x2="450" y2="382"/>
+                  <line x1="524" y1="171" x2="524" y2="382"/>
+                  <line x1="598" y1="171" x2="598" y2="382"/>
+                </g>
+
+                <!-- TM visibility panel -->
+                <rect x="56" y="382" width="568" height="62" rx="0" fill="var(--ink)"/>
+                <text style="font-family:'Barlow Condensed',sans-serif; font-size:14px; font-weight:700; fill:#ffffff; text-transform:uppercase; letter-spacing:.06em;" x="340" y="406" text-anchor="middle">TaylorMade — Real-Time Visibility</text>
+                <text style="font-family:'Barlow',sans-serif; font-size:11px; fill:rgba(255,255,255,0.5);" x="340" y="424" text-anchor="middle">Inventory status · condition grade · processing stage · sell-through · margin recovery by SKU</text>
+
+                <!-- Legend -->
+                <polygon points="310,452 316,459 310,466 304,459" fill="var(--ink)" opacity="0.4"/>
+                <text style="font-family:'Barlow',sans-serif; font-size:11px; fill:var(--mute);" x="322" y="462" dominant-baseline="central">scan event</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- OPTIONS -->
+<section id="options">
+  <div class="container">
+    <div class="sec-label fade-up">The Options</div>
+    <h2 class="display fade-up">Three Ways to<br><span class="accent">Enter the Market.</span></h2>
+    <p class="lede fade-up">Every option runs on Archive's platform. The difference is scope and how much of TM's existing supply chain you want to bring in. These aren't competing paths — they stack.</p>
+
+    <div class="opts-wrap fade-up">
+
+      <div class="opts-tabs">
+        <button class="opts-tab active" onclick="switchOpt(0)">
+          <span class="opts-tab-num">01</span>
+          <span class="opts-tab-name">Peer-to-Peer</span>
+        </button>
+        <button class="opts-tab" onclick="switchOpt(1)">
+          <span class="opts-tab-num">02</span>
+          <span class="opts-tab-name">Excess &amp; Value Inventory</span>
+        </button>
+        <button class="opts-tab" onclick="switchOpt(2)">
+          <span class="opts-tab-num">03</span>
+          <span class="opts-tab-name">Combined + Like-New Trade-Ins</span>
+        </button>
+      </div>
+
+      <div class="opts-panels">
+
+        <div class="opts-panel active" id="opt-0">
+          <div class="opts-panel-left">
+            <div class="opts-panel-badge">Archive Recommends</div>
+            <div class="opts-panel-title">Peer-to-Peer<br>Marketplace</div>
+            <div class="opts-panel-desc">TM golfers list their own clubs on TM's branded resale site. Archive facilitates the transaction — fraud protection, pricing guidance, shipping. TM earns a take rate. No inventory. No logistics. No overhead.</div>
+          </div>
+          <div class="opts-panel-right">
+            <div class="opts-verdict-col">
+              <div class="opts-verdict-label pros">Strengths</div>
+              <ul class="opts-verdict-list">
+                <li>Fastest and least expensive to launch — no supply chain required</li>
+                <li>First-of-its-kind in branded golf resale — no competitor has done this</li>
+                <li>Gives TM customers a direct, branded way to sell their clubs</li>
+                <li>Archive's trust and safety layer gives TM as much control as a managed program</li>
+                <li>Every buyer and seller captured as a TM customer</li>
+              </ul>
+            </div>
+            <div class="opts-verdict-col">
+              <div class="opts-verdict-label cons">Tradeoffs</div>
+              <ul class="opts-verdict-list">
+                <li>TM doesn't physically touch or grade the clubs — seller-reported condition</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="opts-panel" id="opt-1">
+          <div class="opts-panel-left">
+            <div class="opts-panel-badge neutral">Brand-Controlled Supply</div>
+            <div class="opts-panel-title">Excess &amp; Value<br>Inventory</div>
+            <div class="opts-panel-desc">Instead of liquidating demo clubs, previous-season models, and excess stock to third parties for pennies on the dollar, TM lists them on a branded resale site — at a much higher margin, in a premium brand environment, with full control over presentation and pricing.</div>
+          </div>
+          <div class="opts-panel-right">
+            <div class="opts-verdict-col">
+              <div class="opts-verdict-label pros">Strengths</div>
+              <ul class="opts-verdict-list">
+                <li>Dramatically higher margin recovery vs. liquidation</li>
+                <li>No brand dilution — premium channel, not a clearance sale</li>
+                <li>TM owns and controls all supply — simple logistics</li>
+                <li>Pairs naturally with P2P as a combined program</li>
+              </ul>
+            </div>
+            <div class="opts-verdict-col">
+              <div class="opts-verdict-label cons">Tradeoffs</div>
+              <ul class="opts-verdict-list">
+                <li>Limited to TM's own inventory — smaller supply than a trade-in program</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="opts-panel" id="opt-2">
+          <div class="opts-panel-left">
+            <div class="opts-panel-badge neutral">Full Program</div>
+            <div class="opts-panel-title">Combined + Like-New<br>Trade-In Listings</div>
+            <div class="opts-panel-desc">Options 01 and/or 02, plus selectively listing the highest-value trade-ins from the Trade-Up program — like-new condition clubs only. TM captures the margin on premium trade-ins instead of liquidating them, without taking on the complexity of the full trade-in inventory.</div>
+          </div>
+          <div class="opts-panel-right">
+            <div class="opts-verdict-col">
+              <div class="opts-verdict-label pros">Strengths</div>
+              <ul class="opts-verdict-list">
+                <li>Captures margin on the highest-ticket trade-ins — the ones worth the most</li>
+                <li>Expands the program without taking on full trade-in complexity</li>
+                <li>Selective scope — only like-new clubs, protecting brand perception</li>
+                <li>Maximum customer data capture across P2P, brand inventory, and trade-in buyers</li>
+              </ul>
+            </div>
+            <div class="opts-verdict-col">
+              <div class="opts-verdict-label cons">Tradeoffs</div>
+              <ul class="opts-verdict-list">
+                <li>Requires a grading and routing process for inbound trade-ins</li>
+                <li>Most operationally involved of the three options</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CASE STUDIES -->
+<section id="casestudies">
+  <div class="container">
+    <div class="sec-label fade-up">Proof of Concept</div>
+    <h2 class="display fade-up">Brands That Already<br><span class="accent">Made This Move.</span></h2>
+    <p class="lede fade-up">Two case studies most relevant to TaylorMade: one from your own backyard, and one that proves the P2P model works for complex, high-value hard goods.</p>
+
+    <div class="brand-logos fade-up">
+      <div class="brand-logos-label">Brands Running on Archive</div>
+      <div class="brand-list">
+        <div class="brand-tag highlight">Peloton</div>
+        <div class="brand-tag">On Running</div>
+        <div class="brand-tag">Lululemon</div>
+        <div class="brand-tag">Lovevery</div>
+        <div class="brand-tag">Woom</div>
+        <div class="brand-tag">Yeti</div>
+        <div class="brand-tag">Dr. Martens</div>
+        <div class="brand-tag">+ more</div>
+      </div>
+    </div>
+
+    <!-- Peloton -->
+    <div class="case-study fade-up">
+      <div class="cs-header">
+        <div class="cs-brand">
+          <div>
+            <div class="cs-brand-name">Peloton</div>
+            <div class="cs-brand-type">P2P Marketplace · Hard Goods</div>
+          </div>
+          <div class="cs-brand-note">Premium branded equipment selling on the secondhand market by the thousands — with no way for Peloton to own it, capture the customer, or protect the brand experience.</div>
+        </div>
+        <div class="cs-headline">
+          <div class="cs-headline-text">Peloton could see their equipment trading hands everywhere. <span class="accent">They couldn't figure out how to own that market themselves.</span> Archive unlocked it.</div>
+        </div>
+      </div>
+      <div class="cs-body">
+        <div class="cs-stat">
+          <div class="cs-stat-num">50%+</div>
+          <div class="cs-stat-label"><strong>Repowered customers are new to Peloton.</strong> The secondhand channel is their single most efficient new customer acquisition surface.</div>
+        </div>
+        <div class="cs-stat">
+          <div class="cs-stat-num">Higher</div>
+          <div class="cs-stat-label"><strong>Membership activation rate</strong> on Repowered vs. Peloton's mainline channel. Used buyers convert to paying members at a higher rate than new buyers.</div>
+        </div>
+        <div class="cs-stat">
+          <div class="cs-stat-num">Higher</div>
+          <div class="cs-stat-label"><strong>Conversion rate on Repowered</strong> vs. mainline. The resale customer is motivated and ready — the brand experience closes them.</div>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <div class="cs-relevance">
+            <div class="cs-relevance-tag">Why It Matters for TM</div>
+            <div class="cs-relevance-text">Peloton had a refurbishment program — and still couldn't crack the secondhand market at scale. The gap wasn't operational, it was structural: <strong>they needed a P2P marketplace that maintained margin, protected the brand experience, and captured the customer.</strong> Archive built that. The result isn't just a resale channel — it's their best new customer acquisition program. That's the opportunity sitting in TaylorMade's secondhand market right now.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peloton live site embed -->
+      <div class="cs-embed-bar" onclick="toggleEmbed('peloton-embed', this)">
+        <div class="cs-embed-bar-left">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>View live site: repowered.onepeloton.com</span>
+        </div>
+        <span class="cs-embed-arrow">▼</span>
+      </div>
+      <div class="cs-embed-panel" id="peloton-embed">
+        <div class="cs-embed-toolbar">
+          <div class="cs-embed-url">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            repowered.onepeloton.com
+          </div>
+          <a href="https://repowered.onepeloton.com/" target="_blank" class="cs-embed-open">Open in new tab ↗</a>
+        </div>
+        <iframe
+          src="https://repowered.onepeloton.com/"
+          class="cs-embed-frame"
+          title="Peloton Repowered — powered by Archive"
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- On Cyclon live site embed removed with On case study -->
+  </div>
+</section>
+
+
+
+<!-- LOYALTY -->
+<section id="loyalty">
+  <div class="container">
+    <div class="sec-label fade-up">Strategic Fit</div>
+    <h2 class="display fade-up">Resale Is the Missing<br><span class="accent">Loyalty Layer.</span></h2>
+
+    <div class="loyalty-grid fade-up">
+      <div class="loyalty-diagram">
+        <div style="font-family:var(--font-mono);font-size:10px;color:var(--faint);letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px;">Current TM Loyalty Touchpoints</div>
+        <div class="loyalty-spokes">
+          <div class="loyalty-spoke">
+            <div class="loyalty-spoke-dot"></div>
+            <div class="loyalty-spoke-text">New club purchase on taylormadegolf.com</div>
+          </div>
+          <div class="loyalty-spoke">
+            <div class="loyalty-spoke-dot"></div>
+            <div class="loyalty-spoke-text">Trade-in with simultaneous purchase</div>
+          </div>
+          <div class="loyalty-spoke">
+            <div class="loyalty-spoke-dot"></div>
+            <div class="loyalty-spoke-text">Retailer receipt upload</div>
+          </div>
+          <div class="loyalty-spoke">
+            <div class="loyalty-spoke-dot"></div>
+            <div class="loyalty-spoke-text">App participation & scores</div>
+          </div>
+        </div>
+        <div class="loyalty-hub">
+          <div class="loyalty-hub-label">+ Resale</div>
+          <div class="loyalty-hub-sub">Powered by Archive</div>
+        </div>
+        <div class="loyalty-spokes">
+          <div class="loyalty-spoke" style="border-color:var(--line);">
+            <div class="loyalty-spoke-dot"></div>
+            <div class="loyalty-spoke-text"><strong>Used club buyer on TM.com</strong> — new-to-brand customer</div>
+          </div>
+          <div class="loyalty-spoke" style="border-color:var(--line);">
+            <div class="loyalty-spoke-dot"></div>
+            <div class="loyalty-spoke-text"><strong>P2P seller listing clubs</strong> — seller earns loyalty points</div>
+          </div>
+          <div class="loyalty-spoke" style="border-color:var(--line);">
+            <div class="loyalty-spoke-dot"></div>
+            <div class="loyalty-spoke-text"><strong>Trade-in without purchase</strong> — captured for future conversion</div>
+          </div>
+          <div class="loyalty-spoke" style="border-color:var(--line);">
+            <div class="loyalty-spoke-dot"></div>
+            <div class="loyalty-spoke-text"><strong>Resale buyer upgrades to new</strong> — The Turn activation</div>
+          </div>
+        </div>
+      </div>
+      <div class="loyalty-text">
+        <h3>Resale Is How TM Reaches the Golfer They Can't Reach Today.</h3>
+        <p>The loyalty program is built around golfers who buy new. But a significant segment of the market <strong>won't buy new in the near term</strong> — they're buying used on eBay, they're selling on Facebook, they're trading into GlobalGolf.</p>
+        <p>A TM resale channel makes every one of those transactions <strong>a loyalty event</strong>. The used-club buyer who finds a P790 on TM's resale site earns points on that purchase. The seller who lists their Qi10 on TM's resale site earns points for the listing. Both are now in TM's CRM.</p>
+        <p>And the P2P seller who gets a fair price for their old clubs? <strong>They're the most likely person to go buy new through The Turn.</strong> Resale and new sales aren't in competition — they're a cycle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY PARTNER -->
+<section id="why">
+  <div class="container">
+    <div class="sec-label fade-up">Why Partner vs. Build</div>
+    <h2 class="display fade-up">Why This Is Worth<br><span class="accent">Doing With Us.</span></h2>
+    <p class="lede fade-up">TM mentioned exploring an internal build. Here's an honest look at what that means — and why the brands that looked hardest at building chose to partner instead.</p>
+
+    <div class="why-grid fade-up">
+      <div class="why-item">
+        <div class="why-item-title">Speed to Market</div>
+        <div class="why-item-body">Archive's platform is in production today with brands of comparable size and complexity. <strong>A TM resale program can launch in months, not years.</strong> An internal build starts the clock on a multi-year roadmap — during which GlobalGolf keeps building its business on TM supply.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-item-title">The Operational Reality</div>
+        <div class="why-item-body">Resale operations — inbound logistics, grading, refurb routing, seller payments, dispute resolution, fraud prevention — are <strong>not core TM competencies.</strong> They're core Archive competencies. Building them internally means building an operations company inside a golf company.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-item-title">P2P Is Not Buildable In-House</div>
+        <div class="why-item-body">Peloton is the reference case. <strong>Peloton could not build P2P internally.</strong> The seller-side infrastructure, trust layer, payment facilitation, and fraud detection require specialized technology that took Archive years to develop. It's not a feature — it's a platform.</div>
+      </div>
+      <div class="why-item">
+        <div class="why-item-title">Category Leadership, Now</div>
+        <div class="why-item-body"><strong>No golf brand is running a P2P marketplace today.</strong> Callaway Pre-Owned is a CPO program — a single-brand managed resale operation, not a marketplace. The first golf brand to own its P2P resale market sets the standard. That window doesn't stay open forever.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Archive × TaylorMade · Confidential · July 2026</div>
+  <div>Prepared by <span>Archive</span> for John Gonsalves, Hani Yassin & Tom Heggarty</div>
+</footer>
+
+<script>
+  // Options tabs
+  function switchOpt(idx) {
+    document.querySelectorAll('.opts-tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    document.querySelectorAll('.opts-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+
+  // Embed toggles
+  function toggleEmbed(panelId, bar) {
+    const panel = document.getElementById(panelId);
+    const isOpen = panel.classList.contains('open');
+    panel.classList.toggle('open', !isOpen);
+    bar.classList.toggle('open', !isOpen);
+  }
+
+  // Flow dropdowns
+  function toggleFlow(id) {
+    const trigger = document.getElementById('trigger-' + id);
+    const panel = document.getElementById('panel-' + id);
+    const isOpen = panel.classList.contains('open');
+    // Close all first
+    document.querySelectorAll('.model-flow-panel').forEach(p => p.classList.remove('open'));
+    document.querySelectorAll('.model-flow-trigger').forEach(t => t.classList.remove('open'));
+    // Open if it wasn't already open
+    if (!isOpen) {
+      panel.classList.add('open');
+      trigger.classList.add('open');
+      setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    }
+  }
+
+  // Scroll animations
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  fadeEls.forEach(el => obs.observe(el));
+
+</script>
+</body>
+</html>
